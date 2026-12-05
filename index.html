@@ -258,7 +258,8 @@ function addExercise(name,ns){
   S.active.ex.push(mkEx(n,ns,''));
   save();render();
   toast(n+' added');
-  window.scrollTo(0,document.body.scrollHeight);
+  const cs=document.querySelectorAll('#app .card .sets');
+  if(cs.length)cs[cs.length-1].closest('.card').scrollIntoView({block:'center'});
 }
 function syncActive(){
   if(!S.active)return;
@@ -477,8 +478,10 @@ function chart(){
 }
 
 function render(){
+  const y=window.scrollY;
   $('#app').innerHTML={today:rToday,workout:rWorkout,review:rReview,progress:rProgress}[tab]();
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+  if(y>0)window.scrollTo(0,y);
 }
 function softRender(){
   clearTimeout(softRender.t);
@@ -501,7 +504,11 @@ const ACT={
     const s=S.active.ex[+t.dataset.i].sets[+t.dataset.j];
     s.done=!s.done;
     if(s.done)rest.end=Date.now()+90000;
-    save();render();
+    save();
+    t.classList.toggle('on',s.done);t.textContent=s.done?'\u2713':'';
+    const n=S.active.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0);
+    const fb=document.querySelector('[data-act=finish]');if(fb)fb.textContent=`Finish workout \u00b7 ${n} sets`;
+    tick();
   },
   addex(){
     const el=$('#newex'), raw=((el&&el.value)||'').trim();
