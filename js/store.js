@@ -3,7 +3,7 @@ import { canon, isBodyweight } from './exercises.js';
 
 export const KEY = 'winterarc.v1'; // do not rename: existing data lives here
 export const SAFETY_KEY = 'winterarc.v1.before-fitdad';
-const VERSION = 2;
+const VERSION = 3; // 2: names and impossible weights, 3: rear delt fly machine entries
 
 const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
 
@@ -45,10 +45,19 @@ function cleanExercise(e) {
   });
 }
 
+// Machine sets logged under the dumbbell/cable name: 20 kg or more on every set.
+function moveRearDelt(e) {
+  if (e.n === 'Rear Delt Fly (DB or cable)' && e.sets.length && e.sets.every(x => Number(x.w) >= 20)) e.n = 'Rear Delt Fly Machine';
+}
+
 export function cleanUp(s) {
-  if (s.v === VERSION) return s;
-  s.workouts.forEach(w => w.ex.forEach(cleanExercise));
-  if (s.active) s.active.ex.forEach(e => { if (isObj(e)) { e.n = canon(e.n); } });
+  const from = Number(s.v) || 1;
+  if (from >= VERSION) return s;
+  if (from < 2) {
+    s.workouts.forEach(w => w.ex.forEach(cleanExercise));
+    if (s.active) s.active.ex.forEach(e => { if (isObj(e)) { e.n = canon(e.n); } });
+  }
+  s.workouts.forEach(w => w.ex.forEach(moveRearDelt));
   s.v = VERSION;
   return s;
 }

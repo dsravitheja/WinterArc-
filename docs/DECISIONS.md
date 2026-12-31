@@ -104,6 +104,7 @@ Each season has one ground colour, one strong accent, and tints of the two. You 
 | Your original data is kept untouched beside the cleaned copy | A way back if the clean-up gets something wrong | Default |
 | Duplicate exercise names are merged. "Dumbell chest push" is the Incline Dumbbell Crunch Press | You confirmed they are the same exercise | You |
 | Weights above 250 kg in old data take the previous set's weight | Fixes one typing slip that would wreck a chart | Default |
+| Old rear delt flys of 20 kg or more move to the machine version | Done on the pec fly machine, facing the seat | You |
 | Plain files, no framework or build step | Easy to change and free to host | Default |
 | Works offline; uses the newest version whenever online | Gyms have poor signal, and you never get stuck on an old version | Default |
 | Steps are typed in | A web app can't read Apple Health | Approved |

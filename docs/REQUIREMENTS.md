@@ -14,10 +14,11 @@ Weights and names in this file are examples, never defaults. No personal goal or
 - The page works from a subfolder such as `/WinterArc-/`, so all paths are relative.
 
 ### One-time clean-up
-Runs on load and after restoring a backup, once per data set (`S.v = 2`). Before changing anything, the untouched original is saved under `winterarc.v1.before-fitdad` (never overwritten if it exists).
+Runs on load and after restoring a backup, once per data set (`S.v = 3`). Before changing anything, the untouched original is saved under `winterarc.v1.before-fitdad` (never overwritten if it exists).
 - Exercise names are normalised (case-insensitive): Palloff / Pallof / Palloff Press → Pallof Press; Dumbell curl → Bicep Curl; Triceps dumbell, Tricep extension dumbell → Tricep Extension (dumbbell); Rear dept fly machine → Rear Delt Fly Machine; Leg extension → Leg Extension; Chest supported row → Chest Supported Row; Squat (barbell or goblet) → Goblet Squat; Dumbbell Shoulder Press → Shoulder Press (DB or machine); **Dumbell chest push and Incline dumbbell crunch press → Incline Dumbbell Crunch Press**, which is separate from Dumbbell Bench Press.
 - Any set above 250 kg takes the weight of the previous set of that exercise in that workout (or the next one if it is first).
 - Bodyweight exercises (push-up, plank, sit-up) store weight 0.
+- Rear Delt Fly (DB or cable) with 20 kg or more on every set becomes Rear Delt Fly Machine. Data already at `S.v = 2` gets only this step.
 
 ## 2. Seasons
 
